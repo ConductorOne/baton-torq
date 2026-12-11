@@ -1,7 +1,7 @@
 # `baton-torq` [![Go Reference](https://pkg.go.dev/badge/github.com/conductorone/baton-torq.svg)](https://pkg.go.dev/github.com/conductorone/baton-torq) ![verify](https://github.com/conductorone/baton-torq/actions/workflows/verify.yaml/badge.svg)
 
 `baton-torq` is a connector for Torq built using the [Baton SDK](https://github.com/conductorone/baton-sdk). It communicates with the Torq API to sync data about users and their roles in the workspace.
-Check out [Baton](https://github.com/conductorone/baton) to learn more about the project in general.
+Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more about the project in general.
 
 # Getting Started
 
@@ -22,14 +22,13 @@ baton resources
 ## docker
 
 ```
-docker run --rm -v $(pwd):/out -e BATON_TORQ_CLIENT_ID=torqClientId BATON_TORQ_CLIENT_SECRET=torqClientSecret ghcr.io/conductorone/baton-torq:latest -f "/out/sync.c1z"
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
+docker run --rm -v $(pwd):/out -e BATON_TORQ_CLIENT_ID=torqClientId BATON_TORQ_CLIENT_SECRET=torqClientSecret public.ecr.aws/conductorone/baton-torq:latest -f "/out/sync.c1z"
 ```
 
 ## source
 
 ```
-go install github.com/conductorone/baton/cmd/baton@main
+git clone --depth 1 https://github.com/ConductorOne/baton-sdk && (cd baton-sdk && go install ./cmd/baton)
 go install github.com/conductorone/baton-torq/cmd/baton-torq@main
 
 BATON_TORQ_CLIENT_ID=torqClientId BATON_TORQ_CLIENT_SECRET=torqClientSecret baton-torq
